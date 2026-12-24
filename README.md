@@ -71,13 +71,13 @@ Output files land in `bin/`:
 
 ### Deploy to R2
 
-After building, deploy both files to Cloudflare R2:
+After building, publish the engine and the embed loader to the CDN bucket:
 
 ```bash
-cd bin
-wrangler r2 object put trussc-wasm/sketch/TrussSketch.wasm --file TrussSketch.wasm --remote
-wrangler r2 object put trussc-wasm/sketch/TrussSketch.js --file TrussSketch.js --remote
+./tools/deploy_cdn.sh <version>   # or: latest
 ```
+
+The upload key is described in [docs/CDN.md](docs/CDN.md).
 
 ### Build for macOS (Development)
 
