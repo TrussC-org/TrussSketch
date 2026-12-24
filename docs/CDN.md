@@ -49,14 +49,28 @@ void draw() {
 ## Deploy Commands
 
 ```bash
-cd /path/to/testSketchSite  # or wherever the files are
+./tools/deploy_cdn.sh 0.7.4     # a pinned release
+./tools/deploy_cdn.sh latest    # the unstable alias
+```
 
-# Upload all files
-wrangler r2 object put trussc-sketch-cdn/sketch.js --file sketch.js --remote
-wrangler r2 object put trussc-sketch-cdn/TrussSketch.js --file TrussSketch.js --remote
-wrangler r2 object put trussc-sketch-cdn/TrussSketch.wasm --file TrussSketch.wasm --remote
+The script uploads with the aws CLI and an R2 API token, not with a wrangler login.
+Create the token in the Cloudflare dashboard (R2 → Manage API Tokens) with
+**Object Read & Write**, applied to the `trussc-sketch-cdn` bucket only. A
+bucket-scoped token works only through the S3-compatible API.
 
-# Update CORS (if needed)
+Put the key in `~/.config/trussc.org/cf-r2` (`chmod 600`; set `R2_ENV_FILE` for another path):
+
+```
+AWS_ACCESS_KEY_ID=<Access Key ID>
+AWS_SECRET_ACCESS_KEY=<Secret Access Key>
+AWS_DEFAULT_REGION=auto
+R2_ENDPOINT=https://<account id>.r2.cloudflarestorage.com
+```
+
+CORS is a bucket setting, which this key cannot change. Edit it in the dashboard
+(R2 → bucket → Settings → CORS Policy), or log in to wrangler for that one command:
+
+```bash
 wrangler r2 bucket cors set trussc-sketch-cdn --file cors.json --force
 ```
 
